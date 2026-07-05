@@ -1,0 +1,3 @@
+cd /Users/leandrofajardo/Applications/my_conversation_app
+export PATH="/tmp/flutter/bin:$PATH"
+flutter run -d macos

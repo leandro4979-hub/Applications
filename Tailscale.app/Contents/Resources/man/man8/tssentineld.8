@@ -1,0 +1,38 @@
+.Dd February 19, 2025
+.Dt TSSENTINELD 8
+.Os Darwin
+.Sh NAME
+.Nm tssentineld
+.Nd Tailscale daemon for VPN enforcement
+.Sh SYNOPSIS
+.Nm
+.Sh DESCRIPTION
+.Nm
+is a macOS LaunchDaemon used by certain enterprise Tailscale customers to ensure the continuous operation of the Tailscale VPN client for macOS (Standalone variant). Most Tailscale users will never encounter this daemon.
+.Pp
+When Always-On mode is enabled by an organization's IT administrator using the AlwaysOn.Enabled system policy,
+.Nm
+monitors the status of the Tailscale client and automatically restarts it if it terminates unexpectedly.
+This helps maintain persistent VPN connectivity if mandated by organizational policies, and provides a mechanism for Tailscale to execute privileged operations on behalf of the user.
+.Pp
+.Nm
+is installed by the Tailscale app when needed using ServiceManagement.framework. It runs as a background service, and is not intended to be invoked manually by users. It does not accept command-line arguments or provide user-configurable options.
+.Pp
+To disable
+.Nm
+you should contact your organization's IT administrator. Disabling the daemon requires modifying the system policies via a Mobile Device Management (MDM) solution, to turn off the AlwaysOn.Enabled setting.
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa /Applications/Tailscale.app/Contents/Library/LaunchDaemons/io.tailscale.ipn.macsys.tssentineld.plist
+LaunchDaemon property list
+.Nm.
+.El
+.Sh SEE ALSO
+.Xr launchd 8
+.Sh HISTORY
+The
+.Nm
+daemon was introduced in Tailscale for macOS in February 2025 to support always-on VPN in enterprise-managed devices.
+.Sh BUGS
+Report bugs or unexpected behavior to Tailscale support at
+.Lk https://tailscale.com/support .
